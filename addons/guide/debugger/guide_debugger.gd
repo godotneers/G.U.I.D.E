@@ -42,7 +42,7 @@ func _clear_input_text_cache() -> void:
 	_input_text_cache.clear()
 
 
-func _process(delta) -> void:
+func _process(delta:float) -> void:
 	if not is_visible_in_tree():
 		return
 
@@ -51,7 +51,6 @@ func _process(delta) -> void:
 		_cached_keyboard_layout = keyboard_layout
 		_clear_input_text_cache()
 		
-	var now_usec:int = Time.get_ticks_usec()
 	var seen:Dictionary = {}
 	var index:int = 0
 	for mapping in GUIDE._active_action_mappings:
@@ -97,7 +96,7 @@ func _process(delta) -> void:
 					level = Timeline.LEVEL_TRIGGERED
 				GUIDEAction.GUIDEActionState.ONGOING:
 					level = Timeline.LEVEL_ONGOING
-			timeline.record(level, now_usec)
+			timeline.record(level)
 
 		index += 1
 

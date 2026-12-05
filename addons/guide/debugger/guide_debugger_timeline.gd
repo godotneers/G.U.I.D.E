@@ -12,10 +12,7 @@ const BUCKET_COUNT:int = 100
 ## Duration of a single bucket in microseconds (100 x 10ms = 1 second).
 const BUCKET_USEC:int = 10_000
 ## Minimum time between two redraws (~30 Hz), so drawing cost does not
-## scale with the bucket resolution or the frame rate. Measured with 50
-## constantly active actions (debug build), a redraw costs ~16us, so this
-## limits drawing to ~25ms of CPU time per second at any frame rate.
-## Redrawing on every bucket change (up to 100 Hz) was about 3x as expensive.
+## scale with the bucket resolution or the frame rate. 
 const REDRAW_INTERVAL_USEC:int = 33_333
 
 const LEVEL_IDLE:int = 0
@@ -43,7 +40,8 @@ func _init() -> void:
 
 
 ## Records the given level for the current point in time.
-func record(level:int, now_usec:int) -> void:
+func record(level:int) -> void:
+	var now_usec:int = Time.get_ticks_usec()
 	var changed:bool = false
 
 	if _bucket_end_usec == 0:
