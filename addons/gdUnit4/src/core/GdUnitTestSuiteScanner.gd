@@ -55,6 +55,9 @@ func scan(resource_path :String) -> Array[Node]:
 func _scan_test_suites(dir :DirAccess, collected_suites :Array[Node]) -> Array[Node]:
 	if exclude_scan_directories.has(dir.get_current_dir()):
 		return collected_suites
+	if dir.file_exists(".gdignore"):
+		prints("Exclude directory %s, containing .gdignore file" % dir.get_current_dir())
+		return collected_suites
 	prints("Scanning for test suites in:", dir.get_current_dir())
 	@warning_ignore("return_value_discarded")
 	dir.list_dir_begin() # TODOGODOT4 fill missing arguments https://github.com/godotengine/godot/pull/40547
