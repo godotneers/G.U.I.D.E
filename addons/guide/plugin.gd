@@ -41,7 +41,13 @@ func _has_main_screen() -> bool:
 	return true
 
 func _handles(object:Variant) -> bool:
-	return object is GUIDEMappingContext
+		return (
+		object is GUIDEMappingContext
+		or object is GUIDEInput
+		or object is GUIDEInputMapping
+		or object is GUIDEModifier
+		or object is GUIDETrigger
+	)
 
 func _make_visible(visible) -> void:
 	if is_instance_valid(_main_panel):
