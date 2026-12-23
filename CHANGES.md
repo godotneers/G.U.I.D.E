@@ -10,6 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The debugger now shows a small timeline next to each action, which displays the action's state over the last second. Triggered states are highlighted, so actions that only trigger for a single frame (e.g. with a _Pressed_ trigger) are now easy to spot, even at high frame rates. If you prefer the old view, you can disable the timelines with the new `show_timelines` property on the debugger. A big thanks goes to [Chkoupinator](https://github.com/Chkoupinator) for raising this problem and providing the idea with their PR ([#215](https://github.com/godotneers/G.U.I.D.E/pull/215))!
 - The debugger now caches the formatted names of active inputs instead of formatting them every frame, which considerably reduces its performance overhead.
 
+### Fixed
+- The mapping context editor no longer goes blank in Godot 4.8 when binding an input, clicking an action or opening another resource in the inspector. Opening a mapping context now also switches to the G.U.I.D.E tab again. A big thanks goes to [bilbobaggins30](https://github.com/bilbobaggins30) for reporting and investigating this problem ([#216](https://github.com/godotneers/G.U.I.D.E/pull/216)).
+
 ## [0.15.1] - 2026-11-02
 
 ### Fixed
